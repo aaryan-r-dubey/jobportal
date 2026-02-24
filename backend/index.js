@@ -2,6 +2,7 @@ import express from 'express';
 import cookie from 'cookie-parser';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import userRoute from './routes/user.route.js';
 dotenv.config();
 import connectDB from './utils/db.js ';
 
@@ -27,6 +28,9 @@ app.use(cors(corsOptions));
 
 
 const port=process.env.PORT || 8000;
+
+app.use("/api/v1/user",userRoute);
+
 
 
 app.listen(port,()=>{
